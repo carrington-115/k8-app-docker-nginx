@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: users-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: users
+  template:
+    metadata:
+      labels:
+        app: users
+    spec:
+      containers:
+        - name: users
+          image: frumark/users-net-test:latest
+          env:
+            - name: AUTH_ADDRESS
+              # value: 10.106.183.60
+              value: "auth-service.default"
